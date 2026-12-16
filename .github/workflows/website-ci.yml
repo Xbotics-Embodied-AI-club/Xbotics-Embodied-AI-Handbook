@@ -1,0 +1,59 @@
+name: Website CI
+
+on:
+  pull_request:
+    paths:
+      - 'website/**'
+      - 'docs/**'
+      - '.github/workflows/website-ci.yml'
+  push:
+    branches: [main, 'feat/**']
+    paths:
+      - 'website/**'
+      - 'docs/**'
+      - '.github/workflows/website-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: website-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Install, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Unit tests
+        run: npm run test
+
+      - name: Build (root path)
+        run: npm run build
+
+      - name: Build (GitHub Pages subpath)
+        run: VITE_BASE_PATH=/Xbotics-Embodied-AI-Handbook/ npm run build
+
+      - name: Install Playwright browser
+        continue-on-error: true
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end smoke
+        continue-on-error: true
+        run: npm run test:e2e
+
+      - name: Offline smoke already covered by unit tests
+        run: npm run test

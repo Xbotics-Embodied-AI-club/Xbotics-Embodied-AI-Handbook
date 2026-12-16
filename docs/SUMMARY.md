@@ -7,6 +7,7 @@
 
 ## 前言
 
+- [怎么学这门课：完整指南](learning-guide.md)
 - [总定位与学习路径](00-preface/01-positioning.md)
 - [双路径设计：有硬件版与无硬件仿真版](00-preface/02-dual-path.md)
 - [AI 时代的学习方法](00-preface/03-ai-era-learning.md)

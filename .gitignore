@@ -2,10 +2,20 @@
 # 本仓是要推 GitHub 的公开仓（Xbotics-Embodied-AI-Handbook），交付面与自用面在顶层一刀切开：
 #   code/ docs/ assets/ hardware/   交付：推上游、发学员
 #   experiments/                    自用：results/（产物）· scripts/<task-id>/（工具代码）· scratch/（缓存）
-# 只需这一行；以后新增任何一种自用产物都落在 experiments/ 下，不必再逐个补 ignore。
-experiments/
+# 只需这一行；以后新增任何一种自用产物都落在顶层 experiments/ 下，不必再逐个补 ignore。
+# 使用 /experiments/ 仅匹配仓库根目录，避免误伤 website/src/experiments。
+/experiments/
 
 # 取代旧的 _tmp_result/（内容已按 task-id 迁入 experiments/results/ 与 scratch/）
+
+# Website (Vite)
+website/node_modules/
+website/dist/
+website/test-results/
+website/playwright-report/
+website/src/generated/
+website/public/repo-assets/
+website/tsconfig.tsbuildinfo
 
 # Python
 __pycache__/
@@ -58,3 +68,5 @@ _isaac_sim/
 
 code/lecture06/Visual_Perception/data
 code/lecture06/Hand-eye calibration/data
+
+website/tsconfig.tsbuildinfo
